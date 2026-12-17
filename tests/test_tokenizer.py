@@ -1,4 +1,4 @@
-from minigpt.tokenizer import CharTokenizer
+from minigpt.tokenizer import CharTokenizer, ByteTokenizer
 
 
 def test_round_trip():
@@ -30,3 +30,33 @@ def test_empty_string():
 
     assert tokenizer.encode("") == []
     assert tokenizer.decode([]) == ""
+
+
+def test_byte_round_trip():
+    tokenizer = ByteTokenizer()
+    text = "hello world"
+
+    assert tokenizer.decode(
+        tokenizer.encode(text)
+    ) == text
+
+
+def test_byte_unicode():
+    tokenizer = ByteTokenizer()
+    text = "Hello 世界 🌍"
+
+    assert tokenizer.decode(
+        tokenizer.encode(text)
+    ) == text
+
+
+def test_byte_vocab_size():
+    tokenizer = ByteTokenizer()
+
+    assert tokenizer.vocab_size == 257
+
+
+def test_byte_encoding():
+    tokenizer = ByteTokenizer()
+
+    assert tokenizer.encode("é") == [195, 169]
