@@ -33,3 +33,32 @@ def train_step(model, input_batch, target_batch, optimizer):
     optimizer.step()
 
     return loss.item()
+
+@torch.no_grad()
+def evaluate_loss(model, dataloader, device):
+
+    was_training = model.training
+    model.eval()
+
+    total_loss = 0.0
+    total_tokens = 0
+
+    for inputs, targets in dataloader:
+
+        inputs = inputs.to(device)
+        targets = targets.to(device)
+
+        loss = calculate_loss(model, inputs, targets)
+
+        num_tokens = targets.numel()
+
+        total_loss += loss.item() * num_tokens
+        total_tokens += num_tokens
+
+    # Restore the model's previous training mode.
+    model.train(was_training)
+
+    if total_tokens == 0:
+        raise ValueError("Dataloader contains no tokens")
+
+    return total_loss / total_tokens
