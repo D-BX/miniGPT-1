@@ -44,3 +44,23 @@ class GPTEmbedding(nn.Module):
         # Broadcasting applies the same positional vectors
         # across every sequence in the batch.
         return token_embeddings + position_embeddings
+
+    def forward_cached(self, token_ids, position_offset=0):
+
+        num_tokens = token_ids.shape[1]
+
+        end_position = position_offset + num_tokens
+
+        if end_position > self.position_embedding.num_embeddings:
+            raise ValueError("Context length exceeded")
+
+        positions = torch.arange(
+            position_offset,
+            end_position,
+            device=token_ids.device
+        )
+
+        return (
+            self.token_embedding(token_ids)
+            + self.position_embedding(positions)
+        )

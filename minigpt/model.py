@@ -60,3 +60,40 @@ class GPTModel(nn.Module):
         logits = self.out_head(x)
 
         return logits
+
+    def forward_cached(self, token_ids, past_kv=None):
+
+        if past_kv is None:
+            past_kv = [None] * len(self.blocks)
+
+        past_length = (
+            past_kv[0][0].shape[2]
+            if past_kv[0] is not None
+            else 0
+        )
+
+        x = self.embedding.forward_cached(
+            token_ids,
+            position_offset=past_length
+        )
+
+        x = self.embedding_dropout(x)
+
+        updated_cache = []
+
+        # Each block has its own independent KV cache.
+        for block, layer_cache in zip(self.blocks, past_kv):
+
+            x, new_cache = block.forward_cached(
+                x,
+                past_kv=layer_cache
+            )
+
+            updated_cache.append(new_cache)
+
+        x = self.final_norm(x)
+
+        logits = self.out_head(x)
+
+        return logits, updated_cache
+    

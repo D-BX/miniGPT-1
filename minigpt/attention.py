@@ -2,6 +2,7 @@ import math
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 
 class CausalSelfAttention(nn.Module):
@@ -12,6 +13,7 @@ class CausalSelfAttention(nn.Module):
 
         self.embedding_dim = embedding_dim
         self.context_length = context_length
+        self.use_sdpa = False
 
         # Separate learned projections for matching
         # tokens and retrieving their information.
@@ -88,6 +90,7 @@ class MultiHeadAttention(nn.Module):
         num_heads=4
     ):
         super().__init__()
+        self.use_sdpa = False
 
         if num_heads <= 0 or embedding_dim % num_heads != 0:
             raise ValueError(
@@ -163,6 +166,27 @@ class MultiHeadAttention(nn.Module):
         keys = keys.transpose(1, 2)
         values = values.transpose(1, 2)
 
+        # Optional optimized attention backend.
+        if self.use_sdpa and not return_weights:
+
+            context = F.scaled_dot_product_attention(
+                queries,
+                keys,
+                values,
+                is_causal=True,
+                dropout_p=0.0
+            )
+
+            # (B, H, T, head_dim) -> (B, T, D)
+            context = context.transpose(1, 2).contiguous()
+            context = context.reshape(
+                x.shape[0],
+                x.shape[1],
+                -1
+            )
+
+            return self.out_proj(context)
+
         # Shape: (batch_size, num_heads, num_tokens, num_tokens)
         scores = queries @ keys.transpose(-2, -1)
 
@@ -190,3 +214,85 @@ class MultiHeadAttention(nn.Module):
             return output, weights
 
         return output
+
+    def forward_cached(self, x, past_kv=None):
+
+        batch_size, num_tokens, _ = x.shape
+
+        # Project only the newly supplied token positions.
+        queries = self.W_query(x)
+        keys = self.W_key(x)
+        values = self.W_value(x)
+
+        # Separate into individual attention heads.
+        queries = queries.reshape(
+            batch_size, num_tokens,
+            self.num_heads, self.head_dim
+        ).transpose(1, 2)
+
+        keys = keys.reshape(
+            batch_size, num_tokens,
+            self.num_heads, self.head_dim
+        ).transpose(1, 2)
+
+        values = values.reshape(
+            batch_size, num_tokens,
+            self.num_heads, self.head_dim
+        ).transpose(1, 2)
+
+        past_length = 0
+
+        # Reuse previously computed keys and values.
+        if past_kv is not None:
+
+            past_keys, past_values = past_kv
+
+            past_length = past_keys.shape[2]
+
+            keys = torch.cat(
+                (past_keys, keys),
+                dim=2
+            )
+
+            values = torch.cat(
+                (past_values, values),
+                dim=2
+            )
+
+        # Queries contain only new positions, while
+        # keys contain both previous and new positions.
+        scores = queries @ keys.transpose(-2, -1)
+
+        scores = scores / (self.head_dim ** 0.5)
+
+        # Construct a causal mask with the correct offset.
+        query_positions = torch.arange(
+            past_length,
+            past_length + num_tokens,
+            device=x.device
+        )
+
+        key_positions = torch.arange(
+            keys.shape[2],
+            device=x.device
+        )
+
+        mask = key_positions[None, :] > query_positions[:, None]
+
+        scores = scores.masked_fill(mask, float("-inf"))
+
+        weights = torch.softmax(scores, dim=-1)
+
+        context = weights @ values
+
+        # Combine attention heads.
+        context = context.transpose(1, 2).contiguous()
+
+        context = context.reshape(
+            batch_size, num_tokens, -1
+        )
+
+        output = self.out_proj(context)
+
+        # Return the output and updated KV cache.
+        return output, (keys, values)

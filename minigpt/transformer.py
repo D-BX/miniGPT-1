@@ -55,3 +55,27 @@ class TransformerBlock(nn.Module):
         x = x + shortcut
 
         return x
+
+    def forward_cached(self, x, past_kv=None):
+
+        shortcut = x
+
+        x = self.norm1(x)
+
+        x, updated_kv = self.attention.forward_cached(
+            x,
+            past_kv=past_kv
+        )
+
+        x = self.dropout(x)
+        x = x + shortcut
+
+        shortcut = x
+
+        x = self.norm2(x)
+        x = self.feedforward(x)
+        x = self.dropout(x)
+
+        x = x + shortcut
+
+        return x, updated_kv
