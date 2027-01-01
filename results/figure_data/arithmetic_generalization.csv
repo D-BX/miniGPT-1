@@ -1,0 +1,4 @@
+evaluation,normal_correct,reversed_correct,total
+Two-digit test,813,813,813
+Three-digit test,0,0,1000
+Truncated addition,654,745,1000

@@ -1,0 +1,5 @@
+context_length,cpu_tokens_per_second,mps_tokens_per_second
+32,25162,49753
+64,32441,82657
+128,42110,90849
+256,40976,73863

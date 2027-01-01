@@ -1,0 +1,5 @@
+prompt_length,cpu_median_paired_speedup,mps_median_paired_speedup
+16,2.07,1.12
+64,3.43,1.13
+96,4.46,1.13
+112,1.62,1.05
