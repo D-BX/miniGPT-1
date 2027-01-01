@@ -1,0 +1,42 @@
+Device: mps
+Digit order: normal
+Training examples: 6475
+Validation examples: 812
+Parameters: 796928
+
+Initial accuracy: 0.00%
+Epoch  1/30 | Loss: 1.4460 | Val accuracy: 2.71%
+Epoch  2/30 | Loss: 1.1206 | Val accuracy: 6.77%
+Epoch  3/30 | Loss: 0.9203 | Val accuracy: 6.90%
+Epoch  4/30 | Loss: 0.8184 | Val accuracy: 8.37%
+Epoch  5/30 | Loss: 0.7112 | Val accuracy: 18.72%
+Epoch  6/30 | Loss: 0.5430 | Val accuracy: 52.09%
+Epoch  7/30 | Loss: 0.3523 | Val accuracy: 74.63%
+Epoch  8/30 | Loss: 0.2219 | Val accuracy: 92.98%
+Epoch  9/30 | Loss: 0.1354 | Val accuracy: 98.40%
+Epoch 10/30 | Loss: 0.1091 | Val accuracy: 98.65%
+Epoch 11/30 | Loss: 0.0669 | Val accuracy: 99.63%
+Epoch 12/30 | Loss: 0.0554 | Val accuracy: 99.01%
+Epoch 13/30 | Loss: 0.0547 | Val accuracy: 99.75%
+Epoch 14/30 | Loss: 0.0396 | Val accuracy: 100.00%
+Epoch 15/30 | Loss: 0.0267 | Val accuracy: 100.00%
+Epoch 16/30 | Loss: 0.0262 | Val accuracy: 100.00%
+Epoch 17/30 | Loss: 0.0263 | Val accuracy: 100.00%
+Epoch 18/30 | Loss: 0.0245 | Val accuracy: 99.88%
+Epoch 19/30 | Loss: 0.0203 | Val accuracy: 99.88%
+Epoch 20/30 | Loss: 0.0168 | Val accuracy: 99.14%
+Epoch 21/30 | Loss: 0.0168 | Val accuracy: 99.38%
+Epoch 22/30 | Loss: 0.0222 | Val accuracy: 100.00%
+Epoch 23/30 | Loss: 0.0206 | Val accuracy: 99.38%
+Epoch 24/30 | Loss: 0.0163 | Val accuracy: 100.00%
+Epoch 25/30 | Loss: 0.0175 | Val accuracy: 100.00%
+Epoch 26/30 | Loss: 0.0169 | Val accuracy: 100.00%
+Epoch 27/30 | Loss: 0.0070 | Val accuracy: 100.00%
+Epoch 28/30 | Loss: 0.0061 | Val accuracy: 100.00%
+Epoch 29/30 | Loss: 0.0051 | Val accuracy: 100.00%
+Epoch 30/30 | Loss: 0.0094 | Val accuracy: 100.00%
+
+--- Training Summary ---
+Best validation accuracy: 100.00%
+Experiment time: 29.13s
+Checkpoint: checkpoints/arithmetic_normal_4layers.pt

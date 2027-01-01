@@ -1,0 +1,150 @@
+Corpus characters: 1,115,394
+Training characters: 1,003,854
+Validation characters: 55,770
+Test characters: 55,770
+
+Training tokenizer...
+Encoding training dataset...
+Encoding validation dataset...
+
+Device: mps
+Training tokens: 528,255
+Validation tokens: 29,976
+Batches per epoch: 1031
+Parameters: 938,752
+
+Initial train loss: 6.4009
+Initial val loss:   6.3974
+
+Epoch 1/15 | Train: 3.7123 | Val: 3.7901 | Val perplexity: 44.26 | Time: 15.74s
+Saved best checkpoint: 3.7901
+To be, or not to beardothou and thou cay this sight to be sill the cay
+If to my le to be sigh
+
+
+Epoch 2/15 | Train: 3.4627 | Val: 3.5979 | Val perplexity: 36.52 | Time: 14.84s
+Saved best checkpoint: 3.5979
+To be, or not to beard, thou father fath
+But to be sost thou cather fath
+But thou c
+
+
+Epoch 3/15 | Train: 3.2346 | Val: 3.4505 | Val perplexity: 31.52 | Time: 14.10s
+Saved best checkpoint: 3.4505
+To be, or not to bear to so more to sone.
+
+PERD:
+And sir, sir, sir, sir, sir, sir, sir
+
+
+Epoch 4/15 | Train: 3.0477 | Val: 3.2818 | Val perplexity: 26.62 | Time: 14.21s
+Saved best checkpoint: 3.2818
+To be, or not to bear and thou art of the country.
+
+KING RICHARD III:
+A I cannot sight 
+
+
+Epoch 5/15 | Train: 2.9276 | Val: 3.1941 | Val perplexity: 24.39 | Time: 14.64s
+Saved best checkpoint: 3.1941
+To be, or not to before to be so mean,
+But thou hast thou hast thou hast thou art to be speak.
+
+
+Epoch 6/15 | Train: 2.8272 | Val: 3.1192 | Val perplexity: 22.63 | Time: 16.25s
+Saved best checkpoint: 3.1192
+To be, or not to bear to be a turn.
+
+DUKE VINCENTIO:
+Why, what we we we speak.
+
+DU
+
+
+Epoch 7/15 | Train: 2.7594 | Val: 3.0437 | Val perplexity: 20.98 | Time: 15.11s
+Saved best checkpoint: 3.0437
+To be, or not to before to me.
+
+DUKE OF YORK:
+Why, then, sir, sir, sir, sir, sir, 
+
+
+Epoch 8/15 | Train: 2.7009 | Val: 2.9843 | Val perplexity: 19.77 | Time: 15.74s
+Saved best checkpoint: 2.9843
+To be, or not to bear to your hands,
+But thou art to be partuck, this sovereign.
+
+DUKE O
+
+
+Epoch 9/15 | Train: 2.6510 | Val: 2.9519 | Val perplexity: 19.14 | Time: 15.02s
+Saved best checkpoint: 2.9519
+To be, or not to bear him.
+
+KING RICHARD II:
+Thou art is the more of his father's sons,
+B
+
+
+Epoch 10/15 | Train: 2.6034 | Val: 2.9143 | Val perplexity: 18.44 | Time: 14.25s
+Saved best checkpoint: 2.9143
+To be, or not to bear him.
+
+ROMEO:
+Why, thou art is no more to be so.
+
+LADY ANNE:
+T
+
+
+Epoch 11/15 | Train: 2.5683 | Val: 2.8916 | Val perplexity: 18.02 | Time: 14.11s
+Saved best checkpoint: 2.8916
+To be, or not to be
+Have the crown, that I am not speak to be again.
+
+LUCIO:
+And thou hast thou
+
+
+Epoch 12/15 | Train: 2.5448 | Val: 2.8855 | Val perplexity: 17.91 | Time: 14.52s
+Saved best checkpoint: 2.8855
+To be, or not to be
+Have to be so, to be so, sir, sir, sir, sir, sir, sir,
+I am not so fr
+
+
+Epoch 13/15 | Train: 2.5135 | Val: 2.8614 | Val perplexity: 17.49 | Time: 14.16s
+Saved best checkpoint: 2.8614
+To be, or not to bear him.
+
+POMPEY:
+What is the sight of his father's son.
+
+POMPEY:
+What is the m
+
+
+Epoch 14/15 | Train: 2.4862 | Val: 2.8429 | Val perplexity: 17.16 | Time: 14.70s
+Saved best checkpoint: 2.8429
+To be, or not to bear him.
+
+KING RICHARD III:
+Then, my lord, I will not so.
+
+KING RI
+
+
+Epoch 15/15 | Train: 2.4488 | Val: 2.8235 | Val perplexity: 16.84 | Time: 14.07s
+Saved best checkpoint: 2.8235
+To be, or not to bear to my father.
+
+KING RICHARD III:
+Why, then, my lord, I will not so, 
+
+
+--- Training Summary ---
+Total tokens seen: 15,836,160
+Total experiment time: 223.70s
+Best validation loss: 2.8235
+Best validation perplexity: 16.84
+Checkpoint saved to: checkpoints/minigpt_4layers_full.pt

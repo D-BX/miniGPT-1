@@ -74,3 +74,69 @@ def generate_cached(model, token_ids, max_new_tokens):
         )
 
     return token_ids
+
+
+@torch.no_grad()
+def generate_sampled(
+    model,
+    token_ids,
+    max_new_tokens,
+    temperature=1.0,
+    top_k=None
+):
+
+    if temperature <= 0:
+        raise ValueError("Temperature must be positive")
+
+    if top_k is not None and top_k < 1:
+        raise ValueError("top_k must be positive")
+
+    context_length = model.config.context_length
+
+    for _ in range(max_new_tokens):
+
+        context = token_ids[:, -context_length:]
+
+        logits = model(context)
+        logits = logits[:, -1, :]
+
+        # Adjust the probability distribution.
+        logits = logits / temperature
+
+        if top_k is not None:
+
+            k = min(top_k, logits.shape[-1])
+
+            top_logits, top_ids = torch.topk(
+                logits,
+                k,
+                dim=-1
+            )
+
+            probs = torch.softmax(top_logits, dim=-1)
+
+            sampled_index = torch.multinomial(
+                probs,
+                num_samples=1
+            )
+
+            next_token = top_ids.gather(
+                -1,
+                sampled_index
+            )
+
+        else:
+
+            probs = torch.softmax(logits, dim=-1)
+
+            next_token = torch.multinomial(
+                probs,
+                num_samples=1
+            )
+
+        token_ids = torch.cat(
+            (token_ids, next_token),
+            dim=1
+        )
+
+    return token_ids
